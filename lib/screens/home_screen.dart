@@ -2,68 +2,94 @@ import 'package:flutter/material.dart';
 
 import '../app/routes.dart';
 import '../core/theme.dart';
+import '../widgets/adventure_background.dart';
+import '../widgets/companion.dart';
 import '../widgets/quest_button.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  static const _messages = [
+    (Mood.happy, 'مرحباً! أنا فانوس، رفيقك في المغامرة.'),
+    (Mood.think, 'هل أنت مستعد للتفكير معي؟'),
+    (Mood.cheer, 'الخطأ يساعدنا على التعلم. هيا بنا!'),
+  ];
+  int _index = 0;
 
   @override
   Widget build(BuildContext context) {
     void open(String route) => Navigator.of(context).pushNamed(route);
+    final (mood, message) = _messages[_index];
 
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 36),
-                decoration: const BoxDecoration(
-                  color: AppColors.lagoon,
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(120),
-                    bottom: Radius.circular(24),
+      body: AdventureBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                const Text(
+                  'Math Quest',
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(
+                    fontSize: 42,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.sea,
                   ),
                 ),
-                child: const Column(
-                  children: [
-                    Icon(Icons.sailing, size: 72, color: AppColors.sea),
-                    Text(
-                      'Math Quest',
-                      textDirection: TextDirection.ltr,
-                      style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900),
-                    ),
-                    Text('مغامرة الرياضيات', style: TextStyle(fontSize: 20)),
-                  ],
+                const SizedBox(height: 12),
+                GestureDetector(
+                  onTap: () => setState(
+                    () => _index = (_index + 1) % _messages.length,
+                  ),
+                  child: Column(
+                    children: [
+                      Companion(mood: mood),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Text(
+                          message,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              QuestButton(
-                label: 'ابدأ',
-                icon: Icons.play_arrow,
-                onPressed: () => open(Routes.levels),
-              ),
-              // يتفعّل عند إضافة حفظ التقدم.
-              const QuestButton(
-                label: 'متابعة المغامرة',
-                icon: Icons.bookmark,
-                onPressed: null,
-              ),
-              const Text('لا يوجد تقدم محفوظ بعد'),
-              const SizedBox(height: 16),
-              QuestButton(
-                label: 'ملف التلميذ',
-                icon: Icons.person,
-                onPressed: () => open(Routes.profile),
-              ),
-              QuestButton(
-                label: 'الإعدادات',
-                icon: Icons.settings,
-                onPressed: () => open(Routes.settings),
-              ),
-            ],
+                const SizedBox(height: 20),
+                QuestButton(
+                  label: 'ابدأ',
+                  icon: Icons.sailing,
+                  primary: true,
+                  onPressed: () => open(Routes.levels),
+                ),
+                const QuestButton(
+                  label: 'متابعة المغامرة (لا يوجد تقدم محفوظ)',
+                  icon: Icons.bookmark,
+                  onPressed: null,
+                ),
+                QuestButton(
+                  label: 'ملف التلميذ',
+                  icon: Icons.person,
+                  onPressed: () => open(Routes.profile),
+                ),
+                QuestButton(
+                  label: 'الإعدادات',
+                  icon: Icons.settings,
+                  onPressed: () => open(Routes.settings),
+                ),
+              ],
+            ),
           ),
         ),
       ),

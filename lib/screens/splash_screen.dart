@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app/routes.dart';
 import '../core/theme.dart';
+import '../widgets/companion.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -34,14 +35,20 @@ class _SplashScreenState extends State<SplashScreen> {
     return const Scaffold(
       backgroundColor: AppColors.sea,
       body: Center(
-        child: Text(
-          'Math Quest',
-          textDirection: TextDirection.ltr,
-          style: TextStyle(
-            color: AppColors.treasure,
-            fontSize: 44,
-            fontWeight: FontWeight.w900,
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Companion(mood: Mood.cheer, size: 140),
+            Text(
+              'Math Quest',
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                color: AppColors.treasure,
+                fontSize: 44,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
         ),
       ),
     );
