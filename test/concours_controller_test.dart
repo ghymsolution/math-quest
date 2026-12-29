@@ -28,6 +28,7 @@ void main() {
     final controller = ConcoursController(sampleQuiz, const Duration(minutes: 2));
     controller.start();
     controller.select(sampleQuiz[0].correctIndex);
+    controller.next();
     final wrong = (sampleQuiz[1].correctIndex + 1) %
         sampleQuiz[1].options.length;
     controller.select(wrong);

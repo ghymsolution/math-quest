@@ -25,16 +25,17 @@ void main() {
 
   test('لا يمكن الإجابة مرتين على السؤال نفسه', () {
     final engine = QuizEngine(sampleQuiz);
+
+    // لا يمكن تخطّي سؤال لم يُجب عنه.
+    engine.next();
+    expect(engine.currentIndex, 0);
+
     final wrong = (sampleQuiz[0].correctIndex + 1) %
         sampleQuiz[0].options.length;
     expect(engine.answer(wrong), isFalse);
     expect(engine.answer(sampleQuiz[0].correctIndex), isFalse);
     expect(engine.score, 0);
     expect(engine.answers, {0: wrong});
-
-    // لا يمكن تخطّي سؤال لم يُجب عنه.
-    engine.next();
-    expect(engine.currentIndex, 0);
   });
 
   test('ينتهي الاختبار بعد آخر سؤال', () {
