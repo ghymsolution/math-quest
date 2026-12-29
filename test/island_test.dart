@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:math_quest/data/island_map.dart';
 import 'package:math_quest/features/map/island_map_screen.dart';
+import 'package:math_quest/models/island.dart';
 import 'package:math_quest/screens/lesson_screen.dart';
 import 'package:math_quest/screens/world_map_screen.dart';
 import 'package:math_quest/services/progress_manager.dart';
