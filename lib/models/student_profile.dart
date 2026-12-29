@@ -7,7 +7,7 @@ class StudentProfile {
   String? lastIsland, lastLesson, lastActive, equipped;
   Map<String, int> stars = {}, bestScore = {};
   int xp = 0, coins = 0, streak = 0;
-  Set<String> weakQuestions = {}, cosmetics = {};
+  Set<String> weakQuestions = {}, cosmetics = {}, dailyCompleted = {};
   bool sound = true, haptics = true, reduceMotion = false;
   double fontScale = 1;
 
@@ -28,6 +28,7 @@ class StudentProfile {
         'streak': streak,
         'weak': weakQuestions.toList(),
         'cosmetics': cosmetics.toList(),
+        'dailyCompleted': dailyCompleted.toList(),
         'sound': sound,
         'haptics': haptics,
         'reduceMotion': reduceMotion,
@@ -46,7 +47,8 @@ class StudentProfile {
         ..coins = j['coins']
         ..streak = j['streak']
         ..weakQuestions = Set<String>.from(j['weak'])
-        ..cosmetics = Set<String>.from(j['cosmetics'])
+        ..cosmetics = Set<String>.from(j['cosmetics'] ?? [])
+        ..dailyCompleted = Set<String>.from(j['dailyCompleted'] ?? [])
         ..sound = j['sound']
         ..haptics = j['haptics']
         ..reduceMotion = j['reduceMotion']

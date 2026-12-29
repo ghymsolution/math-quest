@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/quiz_questions.dart';
+import '../features/daily/daily_challenge_screen.dart';
 import '../features/map/island_map_screen.dart';
 import '../features/quiz/quiz_screen.dart';
 import '../screens/home_screen.dart';
@@ -19,6 +20,7 @@ class Routes {
   static const settings = '/settings';
   static const islandMap = '/island-map';
   static const quiz = '/quiz';
+  static const daily = '/daily';
 
   static Map<String, WidgetBuilder> get table => {
         splash: (_) => const SplashScreen(),
@@ -29,5 +31,6 @@ class Routes {
         settings: (_) => const SettingsScreen(),
         islandMap: (_) => const IslandMapScreen(),
         quiz: (_) => QuizScreen(questions: sampleQuiz),
+        daily: (_) => const DailyChallengeScreen(),
       };
 }
