@@ -60,7 +60,7 @@ void main() {
     await tester.pumpWidget(
       ProgressScope(
         manager: manager,
-        child: const MaterialApp(home: QuizScreen(questions: sampleQuiz)),
+        child: MaterialApp(home: QuizScreen(questions: sampleQuiz)),
       ),
     );
 
