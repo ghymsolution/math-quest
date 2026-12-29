@@ -86,6 +86,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   onPressed: () => open(Routes.daily),
                 ),
                 QuestButton(
+                  label: 'وضع الكونكور',
+                  icon: Icons.timer,
+                  onPressed: () => open(Routes.concours),
+                ),
+                QuestButton(
                   label: 'متابعة المغامرة',
                   icon: Icons.bookmark,
                   onPressed: hasProgress ? () => open(Routes.map) : null,
