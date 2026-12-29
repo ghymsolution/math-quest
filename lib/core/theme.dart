@@ -11,6 +11,7 @@ class AppColors {
 
 ThemeData buildTheme() => ThemeData(
       useMaterial3: true,
+      fontFamily: 'Cairo',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.sea,
         primary: AppColors.sea,

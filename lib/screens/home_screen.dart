@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app/routes.dart';
 import '../core/theme.dart';
+import '../services/progress_manager.dart';
 import '../widgets/adventure_background.dart';
 import '../widgets/companion.dart';
 import '../widgets/quest_button.dart';
@@ -24,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     void open(String route) => Navigator.of(context).pushNamed(route);
+    final hasProgress = ProgressScope.of(context).active.lastLesson != null;
     final (mood, message) = _messages[_index];
 
     return Scaffold(
@@ -73,11 +75,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   primary: true,
                   onPressed: () => open(Routes.levels),
                 ),
-                const QuestButton(
-                  label: 'متابعة المغامرة (لا يوجد تقدم محفوظ)',
+                QuestButton(
+                  label: 'متابعة المغامرة',
                   icon: Icons.bookmark,
-                  onPressed: null,
+                  onPressed: hasProgress ? () => open(Routes.levels) : null,
                 ),
+                if (!hasProgress) const Text('لا يوجد تقدم محفوظ بعد'),
                 QuestButton(
                   label: 'ملف التلميذ',
                   icon: Icons.person,

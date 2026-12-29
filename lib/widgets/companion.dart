@@ -9,6 +9,12 @@ class Companion extends StatefulWidget {
   final Mood mood;
   final double size;
 
+  static String assetFor(Mood mood) => switch (mood) {
+        Mood.happy => 'assets/images/fanous.png',
+        Mood.think => 'assets/images/fanous_think.png',
+        Mood.cheer => 'assets/images/fanous_cheer.png',
+      };
+
   @override
   State<Companion> createState() => _CompanionState();
 }
@@ -49,15 +55,17 @@ class _CompanionState extends State<Companion>
       child: AnimatedScale(
         scale: widget.mood == Mood.cheer ? 1.08 : 1,
         duration: const Duration(milliseconds: 250),
-        child: Image.asset(
-          switch (widget.mood) {
-            Mood.happy => 'assets/images/fanous.png',
-            Mood.think => 'assets/images/fanous_think.png',
-            Mood.cheer => 'assets/images/fanous_cheer.png',
-          },
-          gaplessPlayback: true,
-          height: widget.size * 1.3,
-          semanticLabel: 'فانوس',
+        child: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
+          child: Image.asset(
+            Companion.assetFor(widget.mood),
+            key: ValueKey(widget.mood),
+            gaplessPlayback: true,
+            height: widget.size * 1.3,
+            semanticLabel: 'فانوس',
+          ),
         ),
       ),
     );

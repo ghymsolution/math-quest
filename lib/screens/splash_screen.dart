@@ -20,8 +20,17 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     _timer = Timer(const Duration(seconds: 1), () {
+      if (!mounted) return;
       Navigator.of(context).pushReplacementNamed(Routes.home);
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    for (final mood in Mood.values) {
+      precacheImage(AssetImage(Companion.assetFor(mood)), context);
+    }
   }
 
   @override

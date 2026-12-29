@@ -33,8 +33,10 @@ class QuestButton extends StatelessWidget {
             minimumSize: const Size.fromHeight(60),
             elevation: onPressed == null ? 0 : 5,
             shadowColor: AppColors.ink,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-            textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            textStyle:
+                const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
         ),
       ),
