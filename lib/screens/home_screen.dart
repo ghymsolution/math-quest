@@ -78,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 QuestButton(
                   label: 'متابعة المغامرة',
                   icon: Icons.bookmark,
-                  onPressed: hasProgress ? () => open(Routes.levels) : null,
+                  onPressed: hasProgress ? () => open(Routes.map) : null,
                 ),
                 if (!hasProgress) const Text('لا يوجد تقدم محفوظ بعد'),
                 QuestButton(

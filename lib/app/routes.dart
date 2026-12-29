@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../screens/coming_soon_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/levels_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/splash_screen.dart';
+import '../screens/world_map_screen.dart';
 
 class Routes {
   static const splash = '/';
@@ -19,10 +19,7 @@ class Routes {
         splash: (_) => const SplashScreen(),
         home: (_) => const HomeScreen(),
         levels: (_) => const LevelsScreen(),
-        map: (_) => const ComingSoonScreen(
-              title: 'خريطة العالم',
-              message: 'خريطة الجزر قيد الإنشاء، وستصل في المرحلة الثالثة.',
-            ),
+        map: (_) => const WorldMapScreen(),
         profile: (_) => const ProfileScreen(),
         settings: (_) => const SettingsScreen(),
       };
