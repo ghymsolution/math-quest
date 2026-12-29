@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../data/quiz_questions.dart';
+import '../features/quiz/quiz_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/levels_screen.dart';
 import '../screens/profile_screen.dart';
@@ -14,6 +16,7 @@ class Routes {
   static const map = '/map';
   static const profile = '/profile';
   static const settings = '/settings';
+  static const quiz = '/quiz';
 
   static Map<String, WidgetBuilder> get table => {
         splash: (_) => const SplashScreen(),
@@ -22,5 +25,6 @@ class Routes {
         map: (_) => const WorldMapScreen(),
         profile: (_) => const ProfileScreen(),
         settings: (_) => const SettingsScreen(),
+        quiz: (_) => QuizScreen(questions: sampleQuiz),
       };
 }
