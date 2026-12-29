@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 import '../data/islands.dart';
+import '../features/map/island_map_screen.dart';
 import '../models/student_profile.dart';
 import '../services/progress_manager.dart';
 import '../widgets/adventure_background.dart';
@@ -53,6 +54,7 @@ class WorldMapScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     ListTile(
+                      enabled: open,
                       leading: Icon(
                         open ? Icons.landscape : Icons.lock,
                         size: 40,
@@ -60,6 +62,16 @@ class WorldMapScreen extends StatelessWidget {
                       ),
                       title: Text(island.title),
                       subtitle: Text('${island.subtitle}\n$status'),
+                      trailing: open ? const Icon(Icons.chevron_left) : null,
+                      onTap: open
+                          ? () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => IslandMapScreen(
+                                    focusIsland: island.id,
+                                  ),
+                                ),
+                              )
+                          : null,
                     ),
                     if (lessons.isNotEmpty) ...[
                       Padding(
