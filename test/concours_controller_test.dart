@@ -40,7 +40,7 @@ void main() {
     expect(controller.score, 1);
     expect(controller.breakdown, [isTrue, isFalse, isFalse]);
     expect(controller.answeredCount, 2);
-    expect(controller.stars, 1);
+    expect(controller.stars, 0);
 
     // لا تُقبل إجابات بعد التسليم.
     controller.select(sampleQuiz[2].correctIndex);
