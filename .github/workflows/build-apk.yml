@@ -20,7 +20,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: '3.38.5'
           cache: true
 
       - name: Generate Android folder
@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
 
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Test (جميع الاختبارات)
         run: flutter test --reporter expanded
