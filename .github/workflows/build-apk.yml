@@ -4,8 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, opencode]
-  pull_request:
-    branches: [main]
+  
 
 jobs:
   build:
