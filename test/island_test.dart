@@ -50,7 +50,7 @@ void main() {
     expect(map.first.level, 1);
     expect(map.first.unlocked, isTrue);
     expect(map.firstWhere((i) => i.id == 'fractions').unlocked, isFalse);
-    expect(map.firstWhere((i) => i.id == 'measures').unlocked, isTrue);
+    expect(map.firstWhere((i) => i.id == 'measures').unlocked, isFalse);
     expect(map.firstWhere((i) => i.id == 'geometry').unlocked, isFalse);
     expect(
       map.first.copyWith(unlocked: false).unlocked,

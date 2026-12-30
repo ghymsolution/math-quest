@@ -80,8 +80,8 @@ void main() {
     );
     await tester.tap(find.text('دخول'));
     await tester.pump();
-    expect(find.textContaining('تقرير تقدّم تلميذ'), findsOneWidget);
-    expect(find.text('أيام متتالية'), findsOneWidget);
+    expect(find.textContaining('تقرير متابعة التلميذ'), findsOneWidget);
+    expect(find.text('سلسلة أيام المتابعة'), findsOneWidget);
     expect(find.text('الاختبار السريع'), findsOneWidget);
   });
 }
