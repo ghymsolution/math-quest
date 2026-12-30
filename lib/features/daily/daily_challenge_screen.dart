@@ -70,7 +70,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
         ),
       ),
     );
-    if (score == null || !mounted) return;
+    if (score == null || score <= 0 || !mounted) return;
     final daily = _daily!;
     if (!daily.isCompletedToday(_now)) {
       daily.markCompleted(_now);

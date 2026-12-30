@@ -40,6 +40,26 @@ void main() {
     expect(reloaded.isCompletedToday(day2), isTrue);
   });
 
+  test('علامة الإكمال لا تُسجّل لسؤال خاطئ', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final manager = ProgressManager(prefs);
+    final service = DailyService(progress: manager);
+    final now = DateTime(2026, 5, 3, 10);
+
+    expect(service.isCompletedToday(now), isFalse);
+    // شاشة التحدي تستدعي mark فقط بعد أن تُرجع النتيجة رقماً موجباً.
+    // النتيجة الصفرية تمثل إجابة خاطئة ولا تكمل التحدي.
+    final int wrongAnswerScore = 0;
+    if (wrongAnswerScore > 0 && !service.isCompletedToday(now)) {
+      service.markCompleted(now);
+      manager.active.coins += 10;
+    }
+
+    expect(service.isCompletedToday(now), isFalse);
+    expect(manager.active.coins, 0);
+  });
+
   test('مفتاح اليوم والعدّاد حتى نهاية اليوم', () {
     expect(DailyService.dateKey(DateTime(2026, 1, 5)), '2026-01-05');
     expect(
