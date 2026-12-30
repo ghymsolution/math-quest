@@ -65,12 +65,12 @@ class ProfileScreen extends StatelessWidget {
     final manager = ProgressScope.of(context);
     final p = manager.active;
     Widget stat(IconData icon, String title, String value) => Card(
-      child: ListTile(
-        leading: Icon(icon),
-        title: Text(title),
-        trailing: Text(value, style: const TextStyle(fontSize: 18)),
-      ),
-    );
+          child: ListTile(
+            leading: Icon(icon),
+            title: Text(title),
+            trailing: Text(value, style: const TextStyle(fontSize: 18)),
+          ),
+        );
 
     return Scaffold(
       appBar: AppBar(title: const Text('ملف التلميذ')),
@@ -81,22 +81,32 @@ class ProfileScreen extends StatelessWidget {
             const Center(child: Companion(mood: Mood.think, size: 90)),
             Wrap(
               spacing: 8,
+              alignment: WrapAlignment.center,
               children: [
-                for (final a in _avatars)
+                for (final other in manager.profiles)
                   ChoiceChip(
-                    label: Text(a, style: const TextStyle(fontSize: 24)),
-                    selected: a == p.avatar,
-                    onSelected: (_) => _edit(context, isNew: false),
+                    label: Text('${other.avatar} ${other.name}'),
+                    selected: other.id == p.id,
+                    onSelected: (_) => manager.switchTo(other.id),
                   ),
+                ActionChip(
+                  avatar: const Icon(Icons.add),
+                  label: const Text('تلميذ جديد'),
+                  onPressed: () => _edit(context, isNew: true),
+                ),
               ],
             ),
-            const SizedBox(height: 16),
-            stat(Icons.remove, 'الدروس', p.totalStars.toString()),
-            stat(Icons.quiz, 'الاختبارات السريعة', '${p.stars['quiz'] ?? 0}'),
-            stat(Icons.timer, 'الكونكور', '${p.stars['concours'] ?? 0}'),
-            stat(Icons.trending_up, 'السلسلة', p.currentStreak(DateTime.now()).toString()),
-            stat(Icons.remove_circle, 'نقاط الخبرة', p.xp.toString()),
-            stat(Icons.remove_circle, 'الدنانير', p.coins.toString()),
+            TextButton(
+              onPressed: () => _edit(context, isNew: false),
+              child: const Text('تعديل الاسم والصورة'),
+            ),
+            stat(Icons.star, 'النجوم', '${p.totalStars}'),
+            stat(Icons.bolt, 'نقاط الخبرة', '${p.xp}'),
+            stat(Icons.paid, 'الدنانير', '${p.coins}'),
+            stat(Icons.local_fire_department, 'أيام متتالية', '${p.currentStreak(DateTime.now())}'),
+            if (p.currentStreak(DateTime.now()) >= 3) stat(Icons.military_tech, 'وسام المثابرة', '✓'),
+            if (p.totalStars >= 10)
+              stat(Icons.emoji_events, 'وسام جامع النجوم', '✓'),
           ],
         ),
       ),
