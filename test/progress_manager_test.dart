@@ -5,7 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   test('قراءة ملف قديم أو ناقص لا تجعل التطبيق ينهار', () async {
     SharedPreferences.setMockInitialValues({
-      'math_quest_progress': '{"active":"1","profiles":[{"id":"1","name":"سلمى"}]}',
+      'math_quest_progress':
+          '{"active":"1","profiles":[{"id":"1","name":"سلمى"}]}',
     });
     final prefs = await SharedPreferences.getInstance();
 

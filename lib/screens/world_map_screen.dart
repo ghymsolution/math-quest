@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
+import '../data/island_map.dart';
 import '../data/islands.dart';
 import '../features/map/island_map_screen.dart';
 import '../models/student_profile.dart';
@@ -25,12 +26,7 @@ class WorldMapScreen extends StatelessWidget {
           itemBuilder: (context, i) {
             final island = islands[i];
             final lessons = island.lessons;
-            final previous = i == 0 ? null : islands[i - 1].lessons;
-            final open = lessons.isNotEmpty &&
-                (previous == null ||
-                    island.preview ||
-                    (previous.isNotEmpty &&
-                        previous.every((l) => _done(p, l.id))));
+            final open = isIslandOpen(i, p);
             final done = lessons.where((l) => _done(p, l.id)).length;
             final total =
                 lessons.fold(0, (sum, l) => sum + (p.stars[l.id] ?? 0));

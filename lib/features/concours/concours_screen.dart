@@ -67,11 +67,11 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
     if (_saved) return;
     _saved = true;
     ProgressScope.of(context).recordLesson(
-          island: 'concours',
-          lesson: 'concours',
-          score: score,
-          stars: _controller.stars,
-        );
+      island: 'concours',
+      lesson: 'concours',
+      score: score,
+      stars: _controller.stars,
+    );
   }
 
   @override
@@ -162,9 +162,8 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
             itemBuilder: (context, i) => ChoiceChip(
               label: Text('${i + 1}'),
               selected: i == _controller.currentIndex,
-              backgroundColor: _controller.answerFor(i) != null
-                  ? AppColors.lagoon
-                  : null,
+              backgroundColor:
+                  _controller.answerFor(i) != null ? AppColors.lagoon : null,
               onSelected: (_) => setState(() => _controller.goTo(i)),
             ),
           ),
@@ -193,9 +192,8 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
               child: FilledButton.tonal(
                 onPressed: () => setState(() => _controller.select(i)),
                 style: FilledButton.styleFrom(
-                  backgroundColor: selected == i
-                      ? const Color(0x80FFB627)
-                      : null,
+                  backgroundColor:
+                      selected == i ? const Color(0x80FFB627) : null,
                   minimumSize: const Size.fromHeight(56),
                 ),
                 child: Text(
@@ -262,7 +260,10 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
                 const SizedBox(height: 8),
                 Text(
                   'النتيجة: ${_controller.score} / ${_questions.length}',
-                  style: const TextStyle(fontSize: 24, color: AppColors.tealButton, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      fontSize: 24,
+                      color: AppColors.tealButton,
+                      fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Row(
@@ -284,7 +285,8 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
                           ? '🥈 أحسنت! مستوى رائع ومبشر بالنجاح!'
                           : '🥉 استمر في المراجعة لتحسين مستواك!',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -316,7 +318,8 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
                       Expanded(
                         child: Text(
                           'السؤال ${i + 1}: ${q.prompt}',
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 16),
                         ),
                       ),
                     ],
@@ -332,7 +335,8 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
                   if (!breakdown[i])
                     Text(
                       'الإجابة الصحيحة: ${q.options[q.correctIndex]}',
-                      style: const TextStyle(color: Colors.blueGrey, fontWeight: FontWeight.w500),
+                      style: const TextStyle(
+                          color: Colors.blueGrey, fontWeight: FontWeight.w500),
                     ),
                   if (q.explanation != null && q.explanation!.isNotEmpty) ...[
                     const SizedBox(height: 4),

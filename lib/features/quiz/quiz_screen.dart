@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
 import '../../models/quiz_question.dart';
@@ -32,11 +33,13 @@ class _QuizScreenState extends State<QuizScreen> {
   late QuizEngine _engine = QuizEngine(widget.questions);
   bool _saved = false;
 
-  static TextDirection _direction(String text) => text.startsWith(RegExp(r'\d'))
-      ? TextDirection.ltr
-      : TextDirection.rtl;
+  static TextDirection _direction(String text) =>
+      text.startsWith(RegExp(r'\d')) ? TextDirection.ltr : TextDirection.rtl;
 
   void _answer(int index) {
+    if (ProgressScope.maybeOf(context)?.active.haptics ?? false) {
+      HapticFeedback.lightImpact();
+    }
     setState(() => _engine.answer(index));
   }
 
@@ -46,11 +49,11 @@ class _QuizScreenState extends State<QuizScreen> {
     _saved = true;
     if (widget.saveProgress) {
       ProgressScope.of(context).recordLesson(
-            island: 'quiz',
-            lesson: widget.progressLessonId,
-            score: _engine.score,
-            stars: _engine.stars,
-          );
+        island: 'quiz',
+        lesson: widget.progressLessonId,
+        score: _engine.score,
+        stars: _engine.stars,
+      );
     }
   }
 
@@ -101,8 +104,7 @@ class _QuizScreenState extends State<QuizScreen> {
   List<Widget> _question() {
     final q = _engine.current;
     final answered = _engine.isAnswered;
-    final correct = answered &&
-        _engine.selectedAnswer == q.correctIndex;
+    final correct = answered && _engine.selectedAnswer == q.correctIndex;
     return [
       LinearProgressIndicator(
         value: widget.questions.isEmpty

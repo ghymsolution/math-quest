@@ -30,6 +30,16 @@ class ProgressManager extends ChangeNotifier {
   List<StudentProfile> profiles = [];
   String _activeId = '1';
 
+  static const _pinKey = 'math_quest_parent_pin';
+  String? _pin;
+
+  String get parentPin => _pin ?? _prefs?.getString(_pinKey) ?? '1234';
+
+  Future<void> setParentPin(String pin) async {
+    _pin = pin;
+    await _prefs?.setString(_pinKey, pin);
+  }
+
   StudentProfile get active => profiles.firstWhere(
         (p) => p.id == _activeId,
         orElse: () => profiles.first,
@@ -114,6 +124,9 @@ class ProgressScope extends InheritedNotifier<ProgressManager> {
     required ProgressManager manager,
     required super.child,
   }) : super(notifier: manager);
+
+  static ProgressManager? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ProgressScope>()?.notifier;
 
   static ProgressManager of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ProgressScope>()!.notifier!;

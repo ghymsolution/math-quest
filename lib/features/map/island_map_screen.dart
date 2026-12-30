@@ -82,9 +82,8 @@ class IslandMapScreen extends StatelessWidget {
                 child: ListTile(
                   enabled: island.unlocked,
                   leading: CircleAvatar(
-                    backgroundColor: island.unlocked
-                        ? AppColors.sea
-                        : Colors.blueGrey,
+                    backgroundColor:
+                        island.unlocked ? AppColors.sea : Colors.blueGrey,
                     child: Text(
                       '${island.level}',
                       style: const TextStyle(color: Colors.white),

@@ -17,8 +17,8 @@ void main() {
 
   test('الإجابة الخاطئة لا تزيد النقطة', () {
     final engine = QuizEngine(sampleQuiz);
-    final wrong = (sampleQuiz[0].correctIndex + 1) %
-        sampleQuiz[0].options.length;
+    final wrong =
+        (sampleQuiz[0].correctIndex + 1) % sampleQuiz[0].options.length;
     expect(engine.answer(wrong), isFalse);
     expect(engine.score, 0);
   });
@@ -30,8 +30,8 @@ void main() {
     engine.next();
     expect(engine.currentIndex, 0);
 
-    final wrong = (sampleQuiz[0].correctIndex + 1) %
-        sampleQuiz[0].options.length;
+    final wrong =
+        (sampleQuiz[0].correctIndex + 1) % sampleQuiz[0].options.length;
     expect(engine.answer(wrong), isFalse);
     expect(engine.answer(sampleQuiz[0].correctIndex), isFalse);
     expect(engine.score, 0);
@@ -71,8 +71,7 @@ void main() {
       await tester.pump();
       await tester.tap(option);
       await tester.pump();
-      final nextLabel =
-          q.id == sampleQuiz.last.id ? 'عرض النتيجة' : 'التالي';
+      final nextLabel = q.id == sampleQuiz.last.id ? 'عرض النتيجة' : 'التالي';
       final next = find.text(nextLabel);
       await tester.ensureVisible(next);
       await tester.pump();

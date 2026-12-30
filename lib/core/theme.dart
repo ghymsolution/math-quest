@@ -7,7 +7,7 @@ class AppColors {
   static const sand = Color(0xFFF7F9FC);
   static const treasure = Color(0xFFFFA726);
   static const ink = Color(0xFF1E293B);
-  
+
   static const primaryBlue = Color(0xFF1E88E5);
   static const tealButton = Color(0xFF00897B);
   static const disabledButton = Color(0xFFE0E0E0);

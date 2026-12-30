@@ -20,7 +20,7 @@ class _ScenePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    
+
     // سماء زرقاء فاتحة نقية
     canvas.drawRect(
       Offset.zero & size,

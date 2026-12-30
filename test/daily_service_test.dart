@@ -9,8 +9,7 @@ void main() {
     final service = DailyService();
     final a = DateTime(2026, 3, 14, 8);
     final b = DateTime(2026, 3, 14, 21);
-    expect(service.getTodayChallenge(a).id,
-        service.getTodayChallenge(b).id);
+    expect(service.getTodayChallenge(a).id, service.getTodayChallenge(b).id);
     expect(
       service.getTodayChallenge(a).id,
       quizBank[DailyService.dayOfYear(a) % quizBank.length].id,

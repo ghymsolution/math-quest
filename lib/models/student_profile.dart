@@ -68,9 +68,12 @@ class StudentProfile {
       name: j['name'] is String ? j['name'] as String : 'تلميذ',
       avatar: j['avatar'] is String ? j['avatar'] as String : '🦊',
     )
-      ..lastIsland = j['lastIsland'] is String ? j['lastIsland'] as String : null
-      ..lastLesson = j['lastLesson'] is String ? j['lastLesson'] as String : null
-      ..lastActive = j['lastActive'] is String ? j['lastActive'] as String : null
+      ..lastIsland =
+          j['lastIsland'] is String ? j['lastIsland'] as String : null
+      ..lastLesson =
+          j['lastLesson'] is String ? j['lastLesson'] as String : null
+      ..lastActive =
+          j['lastActive'] is String ? j['lastActive'] as String : null
       ..equipped = j['equipped'] is String ? j['equipped'] as String : null
       ..stars = intMap('stars')
       ..bestScore = intMap('bestScore')
@@ -82,9 +85,8 @@ class StudentProfile {
       ..dailyCompleted = stringSet('dailyCompleted')
       ..sound = j['sound'] is bool ? j['sound'] as bool : true
       ..haptics = j['haptics'] is bool ? j['haptics'] as bool : true
-      ..reduceMotion = j['reduceMotion'] is bool
-          ? j['reduceMotion'] as bool
-          : false
+      ..reduceMotion =
+          j['reduceMotion'] is bool ? j['reduceMotion'] as bool : false
       ..fontScale = fontScale;
   }
 }

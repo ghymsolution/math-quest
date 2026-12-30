@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/lesson.dart';
 import '../services/lesson_engine.dart';
@@ -24,8 +25,12 @@ class _LessonScreenState extends State<LessonScreen> {
   final List<String> _order = [];
   int _xp = 0, _coins = 0;
 
-  void _answer(String value) =>
-      setState(() => _outcome = _session.submit(value));
+  void _answer(String value) {
+    if (ProgressScope.maybeOf(context)?.active.haptics ?? false) {
+      HapticFeedback.lightImpact();
+    }
+    setState(() => _outcome = _session.submit(value));
+  }
 
   void _clear() {
     _outcome = null;

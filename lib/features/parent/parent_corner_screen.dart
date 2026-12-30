@@ -7,12 +7,13 @@ import '../../widgets/quest_button.dart';
 
 /// ركن الولي: بوابة برمز سري محلي بسيط، ثم تقرير عن تقدّم التلميذ.
 class ParentCornerScreen extends StatefulWidget {
-  const ParentCornerScreen({super.key, this.pin = defaultPin});
+  const ParentCornerScreen({super.key, this.pin});
 
   /// الرمز الافتراضي للتحقق المحلي (بلا إنترنت ولا حسابات).
   static const String defaultPin = '1234';
 
-  final String pin;
+  /// إن لم يُمرَّر، يُستعمل الرمز المحفوظ على الجهاز.
+  final String? pin;
 
   @override
   State<ParentCornerScreen> createState() => _ParentCornerScreenState();
@@ -29,6 +30,36 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
         _ => key,
       };
 
+  Future<void> _changePin() async {
+    final manager = ProgressScope.of(context);
+    var input = '';
+    final pin = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        scrollable: true,
+        title: const Text('رمز سري جديد (4 أرقام)'),
+        content: TextField(
+          keyboardType: TextInputType.number,
+          maxLength: 4,
+          obscureText: true,
+          onChanged: (v) => input = v,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, input),
+            child: const Text('حفظ'),
+          ),
+        ],
+      ),
+    );
+    if (pin == null || !RegExp(r'^\d{4}$').hasMatch(pin)) return;
+    await manager.setParentPin(pin);
+  }
+
   @override
   void dispose() {
     _pinController.dispose();
@@ -36,7 +67,10 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
   }
 
   void _checkPin() {
-    if (_pinController.text == widget.pin) {
+    final pin = widget.pin ??
+        ProgressScope.maybeOf(context)?.parentPin ??
+        ParentCornerScreen.defaultPin;
+    if (_pinController.text == pin) {
       setState(() {
         _authorized = true;
         _error = false;
@@ -116,12 +150,15 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
       listenable: manager,
       builder: (context, _) {
         final p = manager.active;
-        final lessonsDone = p.stars.values.where((v) => v > 0).length;
+        final lessonsDone = p.stars.entries
+            .where((e) => e.value > 0 && e.key != 'quiz' && e.key != 'concours')
+            .length;
         Widget stat(IconData icon, String title, String value) => Card(
               margin: const EdgeInsets.symmetric(vertical: 6),
               child: ListTile(
                 leading: Icon(icon, color: AppColors.tealButton),
-                title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                title: Text(title,
+                    style: const TextStyle(fontWeight: FontWeight.w600)),
                 trailing: Text(
                   value,
                   style: const TextStyle(
@@ -155,10 +192,12 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
               const SizedBox(height: 16),
               stat(Icons.book, 'الدروس المنجزة بنجاح', '$lessonsDone'),
               stat(Icons.star, 'مجموع النجوم المكتسبة', '${p.totalStars}'),
-              stat(Icons.local_fire_department, 'سلسلة أيام المتابعة', '${p.streak} أيام'),
+              stat(Icons.local_fire_department, 'سلسلة أيام المتابعة',
+                  '${p.streak} أيام'),
               stat(Icons.calendar_today, 'تحديات اليوم المكتملة',
                   '${p.dailyCompleted.length} أيام'),
-              stat(Icons.paid, 'رصيد النقاط (العملات المعدنية)', '${p.coins} نقطة'),
+              stat(Icons.paid, 'رصيد النقاط (العملات المعدنية)',
+                  '${p.coins} نقطة'),
               const SizedBox(height: 12),
               const Text(
                 'سجل نتائج الاختبارات والامتحانات',
@@ -168,7 +207,8 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
                 const Card(
                   child: Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('لم يُجري التلميذ أي اختبار أو امتحان بعد.', textAlign: TextAlign.center),
+                    child: Text('لم يُجري التلميذ أي اختبار أو امتحان بعد.',
+                        textAlign: TextAlign.center),
                   ),
                 )
               else
@@ -183,7 +223,8 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
                     children: const [
                       Text(
                         '💡 نصيحة للولي:',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 16),
                       ),
                       SizedBox(height: 4),
                       Text(
@@ -196,6 +237,11 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
                 ),
               ),
               const SizedBox(height: 16),
+              QuestButton(
+                label: 'تغيير الرمز السري',
+                icon: Icons.password,
+                onPressed: _changePin,
+              ),
               QuestButton(
                 label: 'رجوع للرئيسية',
                 icon: Icons.home,
