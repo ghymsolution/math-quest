@@ -25,7 +25,6 @@ class SettingsScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            toggle('الصوت', p.sound, (v) => p.sound = v),
             toggle('الاهتزاز', p.haptics, (v) => p.haptics = v),
             toggle('تقليل الحركة', p.reduceMotion, (v) => p.reduceMotion = v),
             const SizedBox(height: 12),

@@ -69,11 +69,13 @@ void main() {
       IslandMapScreen.lessonToOpen('numbers', profile)?.id,
       'mul-div',
     );
-    expect(IslandMapScreen.lessonToOpen('fractions', profile), isNull);
+    expect(
+      IslandMapScreen.lessonToOpen('fractions', profile)?.id,
+      'frac-compare',
+    );
   });
 
-  testWidgets('الجزيرة المقفلة لا تُفتح والمفتوحة تفتح درساً',
-      (tester) async {
+  testWidgets('الجزيرة المقفلة لا تُفتح والمفتوحة تفتح درساً', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final manager = ProgressManager();
     await tester.pumpWidget(

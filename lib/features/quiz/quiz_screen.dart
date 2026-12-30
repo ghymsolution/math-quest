@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
+import '../../data/quiz_questions.dart';
 import '../../models/quiz_question.dart';
 import '../../services/progress_manager.dart';
 import '../../widgets/adventure_background.dart';
@@ -17,12 +19,16 @@ class QuizScreen extends StatefulWidget {
     this.title = 'اختبار سريع',
     this.progressLessonId = 'quiz',
     this.saveProgress = true,
+    this.onAnswered,
   });
 
   final List<QuizQuestion> questions;
   final String title;
   final String progressLessonId;
   final bool saveProgress;
+
+  /// يُستدعى فور الإجابة على سؤال، مع صحة الإجابة.
+  final ValueChanged<bool>? onAnswered;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -32,12 +38,16 @@ class _QuizScreenState extends State<QuizScreen> {
   late QuizEngine _engine = QuizEngine(widget.questions);
   bool _saved = false;
 
-  static TextDirection _direction(String text) => text.startsWith(RegExp(r'\d'))
-      ? TextDirection.ltr
-      : TextDirection.rtl;
+  static TextDirection _direction(String text) =>
+      text.startsWith(RegExp(r'\d')) ? TextDirection.ltr : TextDirection.rtl;
 
   void _answer(int index) {
-    setState(() => _engine.answer(index));
+    if (ProgressScope.maybeOf(context)?.active.haptics ?? false) {
+      HapticFeedback.lightImpact();
+    }
+    var correct = false;
+    setState(() => correct = _engine.answer(index));
+    widget.onAnswered?.call(correct);
   }
 
   void _next() {
@@ -46,11 +56,11 @@ class _QuizScreenState extends State<QuizScreen> {
     _saved = true;
     if (widget.saveProgress) {
       ProgressScope.of(context).recordLesson(
-            island: 'quiz',
-            lesson: widget.progressLessonId,
-            score: _engine.score,
-            stars: _engine.stars,
-          );
+        island: 'quiz',
+        lesson: widget.progressLessonId,
+        score: _engine.score,
+        stars: _engine.stars,
+      );
     }
   }
 
@@ -101,8 +111,7 @@ class _QuizScreenState extends State<QuizScreen> {
   List<Widget> _question() {
     final q = _engine.current;
     final answered = _engine.isAnswered;
-    final correct = answered &&
-        _engine.selectedAnswer == q.correctIndex;
+    final correct = answered && _engine.selectedAnswer == q.correctIndex;
     return [
       LinearProgressIndicator(
         value: widget.questions.isEmpty
@@ -186,7 +195,7 @@ class _QuizScreenState extends State<QuizScreen> {
         _bubble(
           _engine.stars > 0
               ? 'أحسنت! أنهيت الاختبار.'
-              : 'حاول مرة أخرى لتحسّن نتيجتك!',
+              : 'حاول مرة أخرى لتحسن نتيجتك!',
         ),
         _bubble(
           'النتيجة: ${_engine.score} من ${widget.questions.length}\n'
@@ -205,4 +214,20 @@ class _QuizScreenState extends State<QuizScreen> {
           onPressed: () => Navigator.of(context).pop(_engine.score),
         ),
       ];
+}
+
+/// اختبار سريع بثلاثة أسئلة عشوائية، تتجدّد عند كل دخول.
+class QuickQuizScreen extends StatefulWidget {
+  const QuickQuizScreen({super.key});
+
+  @override
+  State<QuickQuizScreen> createState() => _QuickQuizScreenState();
+}
+
+class _QuickQuizScreenState extends State<QuickQuizScreen> {
+  late final List<QuizQuestion> _questions =
+      ([...quizBank]..shuffle()).take(3).toList();
+
+  @override
+  Widget build(BuildContext context) => QuizScreen(questions: _questions);
 }

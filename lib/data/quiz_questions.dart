@@ -1,8 +1,28 @@
+import 'dart:math';
+
 import '../models/quiz_question.dart';
 
 /// بنك أسئلة محلي بالعربية (بلا أي اتصال بالشبكة).
 /// يُستعمل للاختبار السريع وتحدي اليوم وامتحان الكونكور.
-const quizBank = <QuizQuestion>[
+/// ترتيب الخيارات يُخلط مرة عند كل تشغيل للتطبيق.
+final quizBank = <QuizQuestion>[
+  for (final q in _rawBank) _shuffled(q, _random),
+];
+
+final _random = Random();
+
+QuizQuestion _shuffled(QuizQuestion q, Random random) {
+  final options = [...q.options]..shuffle(random);
+  return QuizQuestion(
+    id: q.id,
+    prompt: q.prompt,
+    options: options,
+    correctIndex: options.indexOf(q.correctAnswer),
+    explanation: q.explanation,
+  );
+}
+
+const _rawBank = <QuizQuestion>[
   QuizQuestion(
     id: 'q1',
     prompt: 'احسب: \u206612,45 + 7,8\u2069',
@@ -36,7 +56,8 @@ const quizBank = <QuizQuestion>[
     prompt: 'احسب: \u206684 ÷ 4\u2069',
     options: ['21', '24', '12'],
     correctIndex: 0,
-    explanation: '\u206680 ÷ 4 = 20\u2069 و\u20664 ÷ 4 = 1\u2069، إذن الناتج 21.',
+    explanation:
+        '\u206680 ÷ 4 = 20\u2069 و\u20664 ÷ 4 = 1\u2069، إذن الناتج 21.',
   ),
   QuizQuestion(
     id: 'q6',
@@ -75,7 +96,8 @@ const quizBank = <QuizQuestion>[
   ),
   QuizQuestion(
     id: 'q11',
-    prompt: 'ثمن القلم \u2066250\u2069 مليماً. كم ثمن \u20664\u2069 أقلام بالدينار؟',
+    prompt:
+        'ثمن القلم \u2066250\u2069 مليماً. كم ثمن \u20664\u2069 أقلام بالدينار؟',
     options: ['1,000', '0,750', '0,500'],
     correctIndex: 0,
     explanation: '\u20664 × 250 = 1000\u2069 مليم = \u20661,000\u2069 دينار.',
@@ -96,17 +118,21 @@ const quizBank = <QuizQuestion>[
   ),
   QuizQuestion(
     id: 'q14',
-    prompt: 'اشترى أحمد كتاباً بـ \u206612,500\u2069 ديناراً وكراساً بـ \u20663,200\u2069 ديناراً. دفع ورقة نقدية من فئة \u206620\u2069 ديناراً. كم يرجع له التاجر؟',
+    prompt:
+        'اشترى أحمد كتاباً بـ \u206612,500\u2069 ديناراً وكراساً بـ \u20663,200\u2069 ديناراً. دفع ورقة نقدية من فئة \u206620\u2069 ديناراً. كم يرجع له التاجر؟',
     options: ['3,300', '4,300', '4,500'],
     correctIndex: 1,
-    explanation: 'المجموع الكلي = \u206612,500 + 3,200 = 15,700\u2069 دينار. الباقي = \u206620 − 15,700 = 4,300\u2069 دينار.',
+    explanation:
+        'المجموع الكلي = \u206612,500 + 3,200 = 15,700\u2069 دينار. الباقي = \u206620 − 15,700 = 4,300\u2069 دينار.',
   ),
   QuizQuestion(
     id: 'q15',
-    prompt: 'مدة رحلة قطار انطلق على الساعة \u206608:15\u2069 ووصل على الساعة \u206611:45\u2069 هي:',
+    prompt:
+        'مدة رحلة قطار انطلق على الساعة \u206608:15\u2069 ووصل على الساعة \u206611:45\u2069 هي:',
     options: ['ساعتان و30 دقيقة', '3 ساعات و30 دقيقة', '4 ساعات'],
     correctIndex: 1,
-    explanation: 'نطرح وقت الوصول من وقت الانطلاق: \u206611:45 − 08:15 = 3\u2069 ساعات و\u206630\u2069 دقيقة.',
+    explanation:
+        'نطرح وقت الوصول من وقت الانطلاق: \u206611:45 − 08:15 = 3\u2069 ساعات و\u206630\u2069 دقيقة.',
   ),
 ];
 

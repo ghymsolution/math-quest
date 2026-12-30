@@ -4,7 +4,8 @@ import 'package:math_quest/features/concours/concours_controller.dart';
 
 void main() {
   test('العدّاد ينقص حتى الصفر ثم ينتهي الوقت', () {
-    final controller = ConcoursController(sampleQuiz, const Duration(seconds: 3));
+    final controller =
+        ConcoursController(sampleQuiz, const Duration(seconds: 3));
     expect(controller.remainingSeconds, 0);
     expect(controller.isTimeUp, isFalse);
 
@@ -25,12 +26,13 @@ void main() {
   });
 
   test('التسليم يحسب النتيجة والتقرير لكل سؤال', () {
-    final controller = ConcoursController(sampleQuiz, const Duration(minutes: 2));
+    final controller =
+        ConcoursController(sampleQuiz, const Duration(minutes: 2));
     controller.start();
     controller.select(sampleQuiz[0].correctIndex);
     controller.next();
-    final wrong = (sampleQuiz[1].correctIndex + 1) %
-        sampleQuiz[1].options.length;
+    final wrong =
+        (sampleQuiz[1].correctIndex + 1) % sampleQuiz[1].options.length;
     controller.select(wrong);
     // السؤال الثالث يُترك بلا إجابة.
 
@@ -48,7 +50,8 @@ void main() {
   });
 
   test('التنقل بين الأسئلة قبل التسليم', () {
-    final controller = ConcoursController(sampleQuiz, const Duration(minutes: 1));
+    final controller =
+        ConcoursController(sampleQuiz, const Duration(minutes: 1));
     controller.start();
     expect(controller.currentIndex, 0);
     expect(controller.hasPrevious, isFalse);

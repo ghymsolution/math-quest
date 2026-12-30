@@ -29,11 +29,11 @@
 
 ## التشغيل
 ```
-flutter create --platforms=android --org tn.mathquest --project-name math_quest .
+flutter create --platforms=android --org com.mathquest --project-name math_quest .
 flutter pub get
 flutter test
 flutter run
 ```
-لا تُضف مجلد `android/` إلى المستودع؛ يولّده CI.
+مجلد `android/` محفوظ في المستودع. مفتاح الإمضاء في GitHub Secrets ولا يُضاف أبداً إلى المستودع.
 
 الخط: Cairo برخصة SIL OFL (`assets/fonts/OFL.txt`).
