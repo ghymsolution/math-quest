@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../data/quiz_questions.dart';
 import '../features/concours/concours_screen.dart';
 import '../features/daily/daily_challenge_screen.dart';
 import '../features/map/island_map_screen.dart';
@@ -36,7 +35,7 @@ class Routes {
         profile: (_) => const ProfileScreen(),
         settings: (_) => const SettingsScreen(),
         islandMap: (_) => const IslandMapScreen(),
-        quiz: (_) => QuizScreen(questions: sampleQuiz),
+        quiz: (_) => const QuickQuizScreen(),
         daily: (_) => const DailyChallengeScreen(),
         concours: (_) => const ConcoursScreen(),
         shop: (_) => const ShopScreen(),

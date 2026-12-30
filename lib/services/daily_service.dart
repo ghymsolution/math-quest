@@ -33,7 +33,15 @@ class DailyService {
   bool isCompletedToday(DateTime now) =>
       _progress.active.dailyCompleted.contains(dateKey(now));
 
+  bool isAttemptedToday(DateTime now) =>
+      _progress.active.dailyAttempted.contains(dateKey(now));
+
+  void markAttempted(DateTime now) => _progress.update((p) {
+        p.dailyAttempted.add(dateKey(now));
+      });
+
   void markCompleted(DateTime now) => _progress.update((p) {
         p.dailyCompleted.add(dateKey(now));
+        p.touchStreak(now);
       });
 }

@@ -56,8 +56,18 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
         ],
       ),
     );
-    if (pin == null || !RegExp(r'^\d{4}$').hasMatch(pin)) return;
-    await manager.setParentPin(pin);
+    if (pin == null || !mounted) return;
+    final valid = RegExp(r'^\d{4}$').hasMatch(pin) &&
+        pin != ParentCornerScreen.defaultPin;
+    if (valid) await manager.setParentPin(pin);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(valid
+            ? 'تم حفظ الرمز الجديد'
+            : 'أدخل 4 أرقام مختلفة عن الرمز الافتراضي'),
+      ),
+    );
   }
 
   @override
@@ -75,6 +85,10 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
         _authorized = true;
         _error = false;
       });
+      // الرمز الافتراضي يعرفه الجميع: نطلب تغييره.
+      if (widget.pin == null && pin == ParentCornerScreen.defaultPin) {
+        _changePin();
+      }
     } else {
       _pinController.clear();
       setState(() => _error = true);
@@ -154,21 +168,21 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
             .where((e) => e.value > 0 && e.key != 'quiz' && e.key != 'concours')
             .length;
         Widget stat(IconData icon, String title, String value) => Card(
-              margin: const EdgeInsets.symmetric(vertical: 6),
-              child: ListTile(
-                leading: Icon(icon, color: AppColors.tealButton),
-                title: Text(title,
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
-                trailing: Text(
-                  value,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.tealButton,
-                  ),
-                ),
+          margin: const EdgeInsets.symmetric(vertical: 6),
+          child: ListTile(
+            leading: Icon(icon, color: AppColors.tealButton),
+            title: Text(title,
+                style: const TextStyle(fontWeight: FontWeight.w600)),
+            trailing: Text(
+              value,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.tealButton,
               ),
-            );
+            ),
+          ),
+        );
 
         return SafeArea(
           child: ListView(
@@ -193,7 +207,7 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
               stat(Icons.book, 'الدروس المنجزة بنجاح', '$lessonsDone'),
               stat(Icons.star, 'مجموع النجوم المكتسبة', '${p.totalStars}'),
               stat(Icons.local_fire_department, 'سلسلة أيام المتابعة',
-                  '${p.streak} أيام'),
+                  '${p.currentStreak(DateTime.now())} أيام'),
               stat(Icons.calendar_today, 'تحديات اليوم المكتملة',
                   '${p.dailyCompleted.length} أيام'),
               stat(Icons.paid, 'رصيد النقاط (العملات المعدنية)',

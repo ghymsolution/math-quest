@@ -60,23 +60,30 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
       '${(d.inMinutes % 60).toString().padLeft(2, '0')}:'
       '${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
+  /// النقاط تُمنح للمحاولة الأولى فقط، وما بعدها للتدرّب.
+  void _record(bool correct) {
+    final daily = _daily!;
+    final now = DateTime.now();
+    if (daily.isAttemptedToday(now)) return;
+    daily.markAttempted(now);
+    if (correct && !daily.isCompletedToday(now)) {
+      daily.markCompleted(now);
+      _rewards!.addPoints(rewardPoints);
+    }
+  }
+
   Future<void> _play(QuizQuestion challenge) async {
-    final score = await Navigator.of(context).push<int>(
+    await Navigator.of(context).push<int>(
       MaterialPageRoute<int>(
         builder: (_) => QuizScreen(
           questions: [challenge],
           title: 'تحدي اليوم',
           saveProgress: false,
+          onAnswered: _record,
         ),
       ),
     );
-    if (score == null || score <= 0 || !mounted) return;
-    final daily = _daily!;
-    if (!daily.isCompletedToday(_now)) {
-      daily.markCompleted(_now);
-      _rewards!.addPoints(rewardPoints);
-    }
-    setState(() {});
+    if (mounted) setState(() {});
   }
 
   @override
@@ -85,6 +92,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
     final daily = _daily ?? DailyService(progress: manager);
     final challenge = daily.getTodayChallenge(_now);
     final done = daily.isCompletedToday(_now);
+    final tried = daily.isAttemptedToday(_now);
     final remaining = DailyService.timeUntilNextDay(_now);
 
     return Scaffold(
@@ -152,12 +160,12 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                   const SizedBox(height: 16),
                   if (done)
                     const Text(
-                      'الوقت المتبقي من اليوم: لا يمكن إعادة التحدي قبل الغد',
+                      'لا يمكن إعادة التحدي قبل الغد',
                       textAlign: TextAlign.center,
                     )
                   else
                     QuestButton(
-                      label: 'ابدأ التحدي',
+                      label: tried ? 'تدرّب (دون نقاط)' : 'ابدأ التحدي',
                       icon: Icons.play_arrow,
                       primary: true,
                       onPressed: () => _play(challenge),

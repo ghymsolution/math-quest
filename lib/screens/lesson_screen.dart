@@ -58,6 +58,13 @@ class _LessonScreenState extends State<LessonScreen> {
   final List<String> _order = [];
   int _xp = 0, _coins = 0;
 
+  /// ترتيب خيارات كل سؤال اختيار، يُخلط مرة واحدة في كل محاولة.
+  final Map<String, List<String>> _shuffled = {};
+
+  List<String> _choices(Question q) => q.type == QType.choice
+      ? _shuffled.putIfAbsent(q.id, () => [...q.options]..shuffle())
+      : q.options;
+
   void _answer(String value) {
     if (ProgressScope.maybeOf(context)?.active.haptics ?? false) {
       HapticFeedback.lightImpact();
@@ -152,7 +159,7 @@ class _LessonScreenState extends State<LessonScreen> {
         _bubble(
           _outcome == Outcome.correct
               ? 'أحسنت! إجابة صحيحة.'
-              : 'لا bells، نتعلم معاً. تصحيح مشروح:',
+              : 'لا بأس، نتعلم معاً. تصحيح مشروح:',
         ),
         for (final (i, step) in q.steps.indexed) _bubble('${i + 1}) $step'),
         QuestButton(
@@ -180,53 +187,80 @@ class _LessonScreenState extends State<LessonScreen> {
         ),
       );
 
-  Widget _inputs(Question q) {
-    if (q.type == QType.choice || q.type == QType.trueFalse) {
-      return _choiceInputs(q);
-    }
-    if (q.type == QType.order) {
-      return _orderInputs(q);
-    }
-    if (q.type == QType.number) {
-      return _numberInputs(q);
-    }
-    return const SizedBox.shrink();
-  }
+  Widget _inputs(Question q) => switch (q.type) {
+        QType.choice || QType.trueFalse => _choiceInputs(q),
+        QType.order => _orderInputs(q),
+        QType.number => _numberInputs(),
+      };
 
-  Widget _choiceInputs(Question q) {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      children: [
-        for (final o in q.options) _option(o, () => _answer(o)),
-      ],
-    );
-  }
+  Widget _choiceInputs(Question q) => Wrap(
+        alignment: WrapAlignment.center,
+        children: [
+          for (final o in _choices(q)) _option(o, () => _answer(o)),
+        ],
+      );
 
-  Widget _orderInputs(Question q) {
-    return Column(
-      children: const [
-        Text('اضغط على الأعداد بالترتيب'),
-        Text(
-          '00 ; 00',
-          textDirection: TextDirection.ltr,
-          style: TextStyle(fontSize: 26),
-        ),
-      ],
-    );
-  }
+  Widget _orderInputs(Question q) => Column(
+        children: [
+          const Text('اضغط على الأعداد بالترتيب'),
+          Text(
+            _order.join(' ; '),
+            textDirection: TextDirection.ltr,
+            style: const TextStyle(fontSize: 26),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              for (final o in q.options)
+                _option(
+                  o,
+                  _order.contains(o)
+                      ? null
+                      : () => setState(() => _order.add(o)),
+                ),
+            ],
+          ),
+          TextButton(
+            onPressed: () => setState(_order.clear),
+            child: const Text('مسح'),
+          ),
+          QuestButton(
+            label: 'تحقّق',
+            icon: Icons.check,
+            primary: true,
+            onPressed: _order.length == q.options.length
+                ? () {
+                    final value = _order.join(' ; ');
+                    _order.clear();
+                    _answer(value);
+                  }
+                : null,
+          ),
+        ],
+      );
 
-  Widget _numberInputs(Question q) {
-    return Column(
-      children: [
-        Text(
-          _input.isEmpty ? '؟' : _input,
-          textDirection: TextDirection.ltr,
-          style: const TextStyle(fontSize: 34),
-        ),
-        _keypad(),
-      ],
-    );
-  }
+  Widget _numberInputs() => Column(
+        children: [
+          Text(
+            _input.isEmpty ? '؟' : _input,
+            textDirection: TextDirection.ltr,
+            style: const TextStyle(fontSize: 34),
+          ),
+          _keypad(),
+          QuestButton(
+            label: 'تحقّق',
+            icon: Icons.check,
+            primary: true,
+            onPressed: _input.isEmpty
+                ? null
+                : () {
+                    final value = _input;
+                    _input = '';
+                    _answer(value);
+                  },
+          ),
+        ],
+      );
 
   Widget _keypad() => Directionality(
         textDirection: TextDirection.ltr,
@@ -284,6 +318,7 @@ class _LessonScreenState extends State<LessonScreen> {
         icon: Icons.replay,
         onPressed: () => setState(() {
           _session = LessonSession(widget.lesson);
+          _shuffled.clear();
           _clear();
         }),
       ),

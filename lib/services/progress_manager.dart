@@ -94,18 +94,12 @@ class ProgressManager extends ChangeNotifier {
     DateTime? now,
   }) =>
       update((p) {
-        final time = now ?? DateTime.now();
-        final today = DateTime.utc(time.year, time.month, time.day);
-        final last = DateTime.tryParse(p.lastActive ?? '');
-        final gap = last == null ? null : today.difference(last).inDays;
-        if (gap == null || gap > 1) {
-          p.streak = 1;
-        } else if (gap == 1) {
-          p.streak++;
+        p.touchStreak(now ?? DateTime.now());
+        // الاختبار السريع والكونكور لا يغيّران «آخر درس».
+        if (island != 'quiz' && island != 'concours') {
+          p.lastIsland = island;
+          p.lastLesson = lesson;
         }
-        p.lastActive = today.toIso8601String();
-        p.lastIsland = island;
-        p.lastLesson = lesson;
         // النجوم والمكافآت تُحتسب للتحسّن فقط.
         final gained = max(0, stars.clamp(0, 3) - (p.stars[lesson] ?? 0));
         p.stars[lesson] = (p.stars[lesson] ?? 0) + gained;

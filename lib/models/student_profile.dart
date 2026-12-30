@@ -7,11 +7,36 @@ class StudentProfile {
   String? lastIsland, lastLesson, lastActive, equipped;
   Map<String, int> stars = {}, bestScore = {};
   int xp = 0, coins = 0, streak = 0;
-  Set<String> weakQuestions = {}, cosmetics = {}, dailyCompleted = {};
+  Set<String> weakQuestions = {}, cosmetics = {}, dailyCompleted = {}, dailyAttempted = {};
   bool sound = true, haptics = true, reduceMotion = false;
   double fontScale = 1;
 
-  int get totalStars => stars.values.fold(0, (a, b) => a + b);
+  /// نجوم الدروس فقط (بلا الاختبار السريع والكونكور).
+  int get totalStars => stars.entries
+      .where((e) => e.key != 'quiz' && e.key != 'concours')
+      .fold(0, (a, e) => a + e.value);
+
+  static DateTime _day(DateTime t) => DateTime.utc(t.year, t.month, t.day);
+
+  /// يسجّل نشاطاً في يوم [now] ويحدّث سلسلة الأيام.
+  void touchStreak(DateTime now) {
+    final today = _day(now);
+    final last = DateTime.tryParse(lastActive ?? '');
+    final gap = last == null ? null : today.difference(last).inDays;
+    if (gap == null || gap > 1) {
+      streak = 1;
+    } else if (gap == 1) {
+      streak++;
+    }
+    lastActive = today.toIso8601String();
+  }
+
+  /// السلسلة كما تُعرض: صفر إن انقطعت.
+  int currentStreak(DateTime now) {
+    final last = DateTime.tryParse(lastActive ?? '');
+    if (last == null || _day(now).difference(last).inDays > 1) return 0;
+    return streak;
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -29,6 +54,7 @@ class StudentProfile {
         'weak': weakQuestions.toList(),
         'cosmetics': cosmetics.toList(),
         'dailyCompleted': dailyCompleted.toList(),
+        'dailyAttempted': dailyAttempted.toList(),
         'sound': sound,
         'haptics': haptics,
         'reduceMotion': reduceMotion,
@@ -83,6 +109,7 @@ class StudentProfile {
       ..weakQuestions = stringSet('weak')
       ..cosmetics = stringSet('cosmetics')
       ..dailyCompleted = stringSet('dailyCompleted')
+      ..dailyAttempted = stringSet('dailyAttempted')
       ..sound = j['sound'] is bool ? j['sound'] as bool : true
       ..haptics = j['haptics'] is bool ? j['haptics'] as bool : true
       ..reduceMotion =

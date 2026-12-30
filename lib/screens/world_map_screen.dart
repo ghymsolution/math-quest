@@ -62,8 +62,12 @@ class WorldMapScreen extends StatelessWidget {
                       onTap: open
                           ? () => Navigator.of(context).push(
                                 MaterialPageRoute<void>(
-                                  builder: (_) => IslandMapScreen(
-                                    focusIsland: island.id,
+                                  builder: (_) => LessonScreen(
+                                    island: island.id,
+                                    lesson: IslandMapScreen.lessonToOpen(
+                                      island.id,
+                                      p,
+                                    )!,
                                   ),
                                 ),
                               )

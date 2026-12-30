@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../app/routes.dart';
 import '../core/theme.dart';
+import '../data/islands.dart';
+import '../models/student_profile.dart';
 import '../services/progress_manager.dart';
 import '../widgets/adventure_background.dart';
 import '../widgets/companion.dart';
 import '../widgets/quest_button.dart';
+import 'lesson_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,6 +24,32 @@ class _HomeScreenState extends State<HomeScreen> {
     (Mood.cheer, 'الخطأ يساعدنا على التعلم. هيا بنا!'),
   ];
   int _index = 0;
+
+  /// يفتح آخر درس، أو الموالي إن أُنجز، وإلا خريطة العالم.
+  void _resume(StudentProfile p) {
+    for (final island in islands) {
+      if (island.id != p.lastIsland) continue;
+      for (final lesson in island.lessons) {
+        if (lesson.id != p.lastLesson) continue;
+        final next = LessonScreen.nextAfter(
+          island.id,
+          lesson.id,
+          p.stars[lesson.id] ?? 0,
+          p,
+        );
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => LessonScreen(
+              island: next?.island ?? island.id,
+              lesson: next?.lesson ?? lesson,
+            ),
+          ),
+        );
+        return;
+      }
+    }
+    Navigator.of(context).pushNamed(Routes.map);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +132,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 QuestButton(
                   label: 'متابعة المغامرة',
                   icon: Icons.bookmark,
-                  onPressed: hasProgress ? () => open(Routes.map) : null,
+                  onPressed: hasProgress
+                      ? () => _resume(ProgressScope.of(context).active)
+                      : null,
                 ),
                 if (!hasProgress) const Text('لا يوجد تقدم محفوظ بعد'),
                 QuestButton(
