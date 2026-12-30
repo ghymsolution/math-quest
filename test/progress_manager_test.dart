@@ -3,6 +3,20 @@ import 'package:math_quest/services/progress_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('قراءة ملف قديم أو ناقص لا تجعل التطبيق ينهار', () async {
+    SharedPreferences.setMockInitialValues({
+      'math_quest_progress': '{"active":"1","profiles":[{"id":"1","name":"سلمى"}]}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+
+    final manager = ProgressManager(prefs);
+
+    expect(manager.active.name, 'سلمى');
+    expect(manager.active.avatar, '🦊');
+    expect(manager.active.coins, 0);
+    expect(manager.active.fontScale, 1);
+  });
+
   test('يحفظ الملفات والتقدم والسلسلة', () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();

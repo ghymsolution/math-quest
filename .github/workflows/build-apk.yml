@@ -3,7 +3,8 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, opencode]
+  
 
 jobs:
   build:
@@ -18,7 +19,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: '3.38.5'
           cache: true
 
       - name: Generate Android folder
@@ -36,8 +37,8 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos
 
-      - name: Test
-        run: flutter test
+      - name: Test (جميع الاختبارات)
+        run: flutter test --reporter expanded
 
       - name: Build release APK
         run: flutter build apk --release

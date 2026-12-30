@@ -7,7 +7,7 @@ class StudentProfile {
   String? lastIsland, lastLesson, lastActive, equipped;
   Map<String, int> stars = {}, bestScore = {};
   int xp = 0, coins = 0, streak = 0;
-  Set<String> weakQuestions = {}, cosmetics = {};
+  Set<String> weakQuestions = {}, cosmetics = {}, dailyCompleted = {};
   bool sound = true, haptics = true, reduceMotion = false;
   double fontScale = 1;
 
@@ -28,27 +28,63 @@ class StudentProfile {
         'streak': streak,
         'weak': weakQuestions.toList(),
         'cosmetics': cosmetics.toList(),
+        'dailyCompleted': dailyCompleted.toList(),
         'sound': sound,
         'haptics': haptics,
         'reduceMotion': reduceMotion,
         'fontScale': fontScale,
       };
 
-  factory StudentProfile.fromJson(Map<String, dynamic> j) =>
-      StudentProfile(id: j['id'], name: j['name'], avatar: j['avatar'])
-        ..lastIsland = j['lastIsland']
-        ..lastLesson = j['lastLesson']
-        ..lastActive = j['lastActive']
-        ..equipped = j['equipped']
-        ..stars = Map<String, int>.from(j['stars'])
-        ..bestScore = Map<String, int>.from(j['bestScore'])
-        ..xp = j['xp']
-        ..coins = j['coins']
-        ..streak = j['streak']
-        ..weakQuestions = Set<String>.from(j['weak'])
-        ..cosmetics = Set<String>.from(j['cosmetics'])
-        ..sound = j['sound']
-        ..haptics = j['haptics']
-        ..reduceMotion = j['reduceMotion']
-        ..fontScale = (j['fontScale'] as num).toDouble();
+  factory StudentProfile.fromJson(Map<String, dynamic> j) {
+    int intValue(String key, [int fallback = 0]) {
+      final value = j[key];
+      return value is num ? value.toInt() : fallback;
+    }
+
+    Map<String, int> intMap(String key) {
+      final value = j[key];
+      if (value is! Map) return {};
+      return {
+        for (final entry in value.entries)
+          if (entry.key is String && entry.value is num)
+            entry.key as String: (entry.value as num).toInt(),
+      };
+    }
+
+    Set<String> stringSet(String key) {
+      final value = j[key];
+      if (value is! List) return {};
+      return value.whereType<String>().toSet();
+    }
+
+    double fontScale = 1;
+    final rawFontScale = j['fontScale'];
+    if (rawFontScale is num) {
+      fontScale = rawFontScale.toDouble().clamp(0.8, 1.6);
+    }
+
+    return StudentProfile(
+      id: j['id'] is String ? j['id'] as String : '1',
+      name: j['name'] is String ? j['name'] as String : 'تلميذ',
+      avatar: j['avatar'] is String ? j['avatar'] as String : '🦊',
+    )
+      ..lastIsland = j['lastIsland'] is String ? j['lastIsland'] as String : null
+      ..lastLesson = j['lastLesson'] is String ? j['lastLesson'] as String : null
+      ..lastActive = j['lastActive'] is String ? j['lastActive'] as String : null
+      ..equipped = j['equipped'] is String ? j['equipped'] as String : null
+      ..stars = intMap('stars')
+      ..bestScore = intMap('bestScore')
+      ..xp = intValue('xp')
+      ..coins = intValue('coins')
+      ..streak = intValue('streak')
+      ..weakQuestions = stringSet('weak')
+      ..cosmetics = stringSet('cosmetics')
+      ..dailyCompleted = stringSet('dailyCompleted')
+      ..sound = j['sound'] is bool ? j['sound'] as bool : true
+      ..haptics = j['haptics'] is bool ? j['haptics'] as bool : true
+      ..reduceMotion = j['reduceMotion'] is bool
+          ? j['reduceMotion'] as bool
+          : false
+      ..fontScale = fontScale;
+  }
 }
