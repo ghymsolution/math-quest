@@ -19,6 +19,7 @@ class QuestButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDisabled = onPressed == null;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: SizedBox(
@@ -28,15 +29,19 @@ class QuestButton extends StatelessWidget {
           icon: Icon(icon),
           label: Text(label, textAlign: TextAlign.center),
           style: FilledButton.styleFrom(
-            backgroundColor: primary ? AppColors.treasure : AppColors.sea,
-            foregroundColor: primary ? AppColors.ink : Colors.white,
-            minimumSize: const Size.fromHeight(60),
-            elevation: onPressed == null ? 0 : 5,
-            shadowColor: AppColors.ink,
+            backgroundColor: isDisabled
+                ? AppColors.disabledButton
+                : (primary ? AppColors.treasure : AppColors.tealButton),
+            foregroundColor: isDisabled
+                ? AppColors.disabledText
+                : (primary ? AppColors.ink : Colors.white),
+            minimumSize: const Size.fromHeight(56),
+            elevation: isDisabled ? 0 : 2,
+            shadowColor: Colors.black26,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             textStyle:
-                const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
       ),

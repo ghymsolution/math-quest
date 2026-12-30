@@ -73,7 +73,7 @@ class WorldMapScreen extends StatelessWidget {
                               )
                           : null,
                     ),
-                    if (lessons.isNotEmpty) ...[
+                    if (lessons.isNotEmpty && open) ...[
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: LinearProgressIndicator(

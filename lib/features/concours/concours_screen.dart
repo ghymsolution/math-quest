@@ -253,14 +253,40 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
-            child: Text(
-              'النتيجة: ${_controller.score} من ${_questions.length}\n'
-              'النجوم: ${_controller.stars} من 3',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+            child: Column(
+              children: [
+                const Text(
+                  'نتائج امتحان الكونكور التونسي',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'النتيجة: ${_controller.score} / ${_questions.length}',
+                  style: const TextStyle(fontSize: 24, color: AppColors.tealButton, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (int i = 0; i < 3; i++)
+                      Icon(
+                        i < _controller.stars ? Icons.star : Icons.star_border,
+                        color: AppColors.treasure,
+                        size: 34,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _controller.stars == 3
+                      ? '🏅 ممتاز جداً! أداء بطولي ومتميز في الرياضيات!'
+                      : _controller.stars == 2
+                          ? '🥈 أحسنت! مستوى رائع ومبشر بالنجاح!'
+                          : '🥉 استمر في المراجعة لتحسين مستواك!',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
+              ],
             ),
           ),
         ),
@@ -268,21 +294,54 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
         const Align(
           alignment: Alignment.centerRight,
           child: Text(
-            'التقرير التفصيلي',
+            'التقرير التفصيلي والمراجعة',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
         for (final (i, q) in _questions.indexed)
           Card(
-            child: ListTile(
-              leading: Icon(
-                breakdown[i] ? Icons.check_circle : Icons.cancel,
-                color: breakdown[i] ? Colors.green : Colors.red,
-              ),
-              title: Text('${i + 1}) ${q.prompt}'),
-              subtitle: Text(
-                'إجابتك: ${_answerText(i)}\nالصواب: ${q.correctAnswer}'
-                '${q.explanation == null ? '' : '\nالشرح: ${q.explanation}'}',
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        breakdown[i] ? Icons.check_circle : Icons.cancel,
+                        color: breakdown[i] ? Colors.green : Colors.red,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'السؤال ${i + 1}: ${q.prompt}',
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'إجابتك: ${_answerText(i)}',
+                    style: TextStyle(
+                      color: breakdown[i] ? Colors.green[700] : Colors.red[700],
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (!breakdown[i])
+                    Text(
+                      'الإجابة الصحيحة: ${q.options[q.correctIndex]}',
+                      style: const TextStyle(color: Colors.blueGrey, fontWeight: FontWeight.w500),
+                    ),
+                  if (q.explanation != null && q.explanation!.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      'الشرح والتوضيح: ${q.explanation}',
+                      style: const TextStyle(fontSize: 13, color: Colors.grey),
+                    ),
+                  ],
+                ],
               ),
             ),
           ),
@@ -293,7 +352,7 @@ class _ConcoursScreenState extends State<ConcoursScreen> {
           onPressed: _start,
         ),
         QuestButton(
-          label: 'رجوع',
+          label: 'رجوع للرئيسية',
           icon: Icons.home,
           primary: true,
           onPressed: () => Navigator.of(context).pop(),

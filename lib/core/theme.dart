@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 
 /// ألوان الهوية: بحر، رمل، وكنز.
 class AppColors {
-  static const sea = Color(0xFF0B5C73);
-  static const lagoon = Color(0xFF7FD1C7);
-  static const sand = Color(0xFFFFF4D6);
-  static const treasure = Color(0xFFFFB627);
-  static const ink = Color(0xFF12343B);
+  static const sea = Color(0xFF1E88E5);
+  static const lagoon = Color(0xFFE3F2FD);
+  static const sand = Color(0xFFF7F9FC);
+  static const treasure = Color(0xFFFFA726);
+  static const ink = Color(0xFF1E293B);
+  
+  static const primaryBlue = Color(0xFF1E88E5);
+  static const tealButton = Color(0xFF00897B);
+  static const disabledButton = Color(0xFFE0E0E0);
+  static const disabledText = Color(0xFF9E9E9E);
 }
 
 ThemeData buildTheme() => ThemeData(

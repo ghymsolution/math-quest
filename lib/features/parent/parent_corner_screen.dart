@@ -118,14 +118,16 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
         final p = manager.active;
         final lessonsDone = p.stars.values.where((v) => v > 0).length;
         Widget stat(IconData icon, String title, String value) => Card(
+              margin: const EdgeInsets.symmetric(vertical: 6),
               child: ListTile(
-                leading: Icon(icon, color: AppColors.sea),
-                title: Text(title),
+                leading: Icon(icon, color: AppColors.tealButton),
+                title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
                 trailing: Text(
                   value,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
+                    color: AppColors.tealButton,
                   ),
                 ),
               ),
@@ -136,33 +138,66 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
             padding: const EdgeInsets.all(20),
             children: [
               Text(
-                'تقرير تقدّم ${p.name}',
+                'تقرير متابعة التلميذ: ${p.name}',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 22,
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
+                  color: AppColors.ink,
                 ),
               ),
-              const SizedBox(height: 12),
-              stat(Icons.book, 'الدروس المنجزة', '$lessonsDone'),
-              stat(Icons.star, 'مجموع النجوم', '${p.totalStars}'),
-              stat(Icons.local_fire_department, 'أيام متتالية', '${p.streak}'),
-              stat(Icons.calendar_today, 'تحديات اليوم المكتملة',
-                  '${p.dailyCompleted.length}'),
-              stat(Icons.paid, 'النقاط', '${p.coins}'),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               const Text(
-                'نتائج الاختبارات',
+                'متابعة شاملة لدروس ونتائج واختبارات السنة السادسة أساسي',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: Colors.grey),
+              ),
+              const SizedBox(height: 16),
+              stat(Icons.book, 'الدروس المنجزة بنجاح', '$lessonsDone'),
+              stat(Icons.star, 'مجموع النجوم المكتسبة', '${p.totalStars}'),
+              stat(Icons.local_fire_department, 'سلسلة أيام المتابعة', '${p.streak} أيام'),
+              stat(Icons.calendar_today, 'تحديات اليوم المكتملة',
+                  '${p.dailyCompleted.length} أيام'),
+              stat(Icons.paid, 'رصيد النقاط (العملات المعدنية)', '${p.coins} نقطة'),
+              const SizedBox(height: 12),
+              const Text(
+                'سجل نتائج الاختبارات والامتحانات',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               if (p.bestScore.isEmpty)
-                const Card(child: ListTile(title: Text('لا توجد نتائج بعد')))
+                const Card(
+                  child: Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text('لم يُجري التلميذ أي اختبار أو امتحان بعد.', textAlign: TextAlign.center),
+                  ),
+                )
               else
                 for (final entry in p.bestScore.entries)
                   stat(Icons.quiz, _scoreLabel(entry.key), '${entry.value}'),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
+              Card(
+                color: AppColors.lagoon,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    children: const [
+                      Text(
+                        '💡 نصيحة للولي:',
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'تشجيع التلميذ على إنجاز "تحدي اليوم" بانتظام يضمن له استيعاب المهارات الأساسية للرياضيات دون انقطاع.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 14),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
               QuestButton(
-                label: 'رجوع',
+                label: 'رجوع للرئيسية',
                 icon: Icons.home,
                 primary: true,
                 onPressed: () => Navigator.of(context).pop(),
