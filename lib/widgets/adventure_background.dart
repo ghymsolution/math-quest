@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/theme.dart';
-
 /// سماء وبحر وجزر عائمة خلف محتوى الشاشات.
 class AdventureBackground extends StatelessWidget {
   const AdventureBackground({super.key, required this.child});
@@ -30,7 +28,7 @@ class _ScenePainter extends CustomPainter {
     );
 
     // سحب ناعمة في الخلفية
-    final cloudPaint = Paint()..color = Colors.white.withOpacity(0.6);
+    final cloudPaint = Paint()..color = Colors.white.withValues(alpha: 0.6);
     canvas.drawCircle(Offset(w * 0.25, h * 0.12), w * 0.08, cloudPaint);
     canvas.drawCircle(Offset(w * 0.32, h * 0.10), w * 0.09, cloudPaint);
     canvas.drawCircle(Offset(w * 0.78, h * 0.22), w * 0.07, cloudPaint);
