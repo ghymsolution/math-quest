@@ -102,7 +102,7 @@ void main() {
     expect(find.text('الجمع والطرح'), findsWidgets);
   });
 
-  testWidgets('خريطة العالم → خريطة الجزر → الدرس', (tester) async {
+  testWidgets('خريطة العالم تفتح الدرس مباشرة', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final manager = ProgressManager();
     await tester.pumpWidget(
@@ -115,11 +115,7 @@ void main() {
     await tester.tap(find.text('الأعداد الطبيعية والعشرية'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.byType(IslandMapScreen), findsOneWidget);
-
-    await tester.tap(find.text('الأعداد الطبيعية والعشرية').last);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(IslandMapScreen), findsNothing);
     expect(find.byType(LessonScreen), findsOneWidget);
   });
 }
